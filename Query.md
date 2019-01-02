@@ -2,7 +2,7 @@
 
 AQL is a SQL like language used to query complex data structures.
 
-## Filter data:
+## Filters:
 
 _check all docs in the collection AO_
 ```
