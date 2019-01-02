@@ -129,7 +129,7 @@ If all goes as expected you should receive the following payload:
 * **__hasMore__**: false if this was the last batch
 * **__count__**: if present the total number of elements
 
-After creating the cursor, to continue fetching documents from it you need to make a PUT request to "http://inventa.com/_db/omni/_api/cursor/{cursor_id}" (the cursor_id can be found in the response body from the previous request as shown above) with the same body from the previous request.
+After creating the cursor, to continue fetching documents from it you need to make a PUT request to "http://inventa.com/_db/omni/_api/cursor/{cursor_id}" (the cursor_id can be found in the response body from the previous request as shown above).
 
 **__Note that even if hasMore returns true, the next call might
 still return no documents. If, however, hasMore is false, then
