@@ -8,7 +8,7 @@ _check all docs in the collection AO_
 ```
 FOR docs in AO //
 ```
-filters for trademarks with a "Name" different from "Inventa International"
+filters for trademarks with a "Name" different than "Inventa International"
 ```
 FILTER doc.Name != "Inventa International"
 ```
