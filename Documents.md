@@ -31,9 +31,11 @@ x-content-type-options: nosniff
 There are several ways you can do this. The more performant way is to create a cursor.
 To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
 
+** __ replace {collection_name} with a valid name ex: PT or AO, etc. __ **
+
 ```json
 { 
-  "query" : "FOR docs IN {collection_name} RETURN docs", //replace {collection_name} with a valid name ex: PT or AO, etc.
+  "query" : "FOR docs IN {collection_name} RETURN docs",
   "batchSize" : 10,
   "count" : true, 
   "options" : { 
@@ -81,3 +83,10 @@ will disable a few LIMIT optimizations and may lead to more documents being proc
 and thus make queries run longer. Note that the fullCount attribute may only
 be present in the result if the query has a top-level LIMIT clause and the LIMIT
 clause is actually used in the query.
+
+#AQL
+
+The following query is written in AQL a SQL like language. This query will return all documents in a given collection
+```
+"FOR p IN {collection_name} RETURN p" //replace {collection_name} with a valid name ex: PT/AO, etc.
+```
