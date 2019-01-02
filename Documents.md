@@ -1,4 +1,4 @@
-Documents are grouped into collections. A collection contains zero or more documents. If you are familiar with relational database management systems (RDBMS) then it is safe to compare collections to tables and documents to rows.
+All Trademarks are saved into documents that are grouped into collections (ex: the UK collection only contains UK documents/trademarks). A collection contains zero or more documents. If you are familiar with relational database management systems (RDBMS) then it is safe to compare collections to tables and documents to rows.
 
 ### Get one document from a collection
 
@@ -29,3 +29,54 @@ x-content-type-options: nosniff
 ### Get All documents from a collection
 
 There are several ways you can do this. The more performant way is to create a cursor.
+To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
+
+A JSON object with these properties is required:
+
+* **count**: indicates whether the number of documents in the result set should be returned in
+the “count” attribute of the result.
+Calculating the “count” attribute might have a performance impact for some queries
+in the future so this option is turned off by default, and “count”
+is only returned when requested.
+* **batchSize**: maximum number of result documents to be transferred from
+the server to the client in one roundtrip. If this attribute is
+not set, a server-controlled default value will be used. A batchSize value of
+0 is disallowed.
+* **cache**: flag to determine whether the AQL query results cache
+shall be used. If set to false, then any query cache lookup will be skipped
+for the query. If set to true, it will lead to the query cache being checked
+for the query if the query cache mode is either on or demand.
+* **ttl**: The time-to-live for the cursor (in seconds). The cursor will be
+removed on the server automatically after the specified amount of time. This
+is useful to ensure garbage collection of cursors that are not fully fetched
+by clients. If not set, a server-defined value will be used.
+* **query**: contains the query string to be executed
+* **bindVars** (object): key/value pairs representing the bind parameters.
+* **options**:
+  * **failOnWarning**: When set to true, the query will throw an exception and abort instead of producing
+a warning. This option should be used during development to catch potential issues
+early. When the attribute is set to false, warnings will not be propagated to
+exceptions and will be returned with the query result.
+automatically. Honored by the RocksDB storage engine only.
+  * **fullCount**: if set to true and the query contains a LIMIT clause, then the
+result will have an extra attribute with the sub-attributes stats
+and fullCount, { ... , "extra": { "stats": { "fullCount": 123 } } }.
+The fullCount attribute will contain the number of documents in the result before the
+last top-level LIMIT in the query was applied. It can be used to count the number of
+documents that match certain filter criteria, but only return a subset of them, in one go.
+It is thus similar to MySQL’s SQL_CALC_FOUND_ROWS hint. Note that setting the option
+will disable a few LIMIT optimizations and may lead to more documents being processed,
+and thus make queries run longer. Note that the fullCount attribute may only
+be present in the result if the query has a top-level LIMIT clause and the LIMIT
+clause is actually used in the query.
+
+```json
+{ 
+  "query" : "FOR p IN AO RETURN p", 
+  "batchSize" : 10,
+  "count" : true, 
+  "options" : { 
+    "fullCount" : true 
+  } 
+}
+```
