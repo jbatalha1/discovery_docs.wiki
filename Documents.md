@@ -5,7 +5,7 @@ All Trademarks are saved into documents that are grouped into collections (ex: t
 To do so you need make a GET request with the collection name and document id:
 
 ```
-Endpoint: http://inventa.com/_db/discovery/_api/document/{collection_name}/{document_id}"
+Endpoint: http://inventa.com/_db/discovery/_api/document/{collection_name}/{document_id}
 ```
 
 
@@ -31,8 +31,6 @@ x-content-type-options: nosniff
 There are several ways you can do this. The more performant way is to create a cursor.
 To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
 
-** __ replace {collection_name} with a valid name ex: PT or AO, etc. __ **
-
 ```json
 { 
   "query" : "FOR docs IN {collection_name} RETURN docs",
@@ -43,6 +41,7 @@ To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cu
   } 
 }
 ```
+**__Note: replace {collection_name} with a valid name ex: PT or AO, etc.__**
 
 
 A JSON object with these properties is required:
