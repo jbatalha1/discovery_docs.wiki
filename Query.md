@@ -66,10 +66,14 @@ Compares the date the document was updated "docs.UpdateDate" and the current dat
 DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30
 ```
 
-### Full example
+### Working examples
 
 ```
 FOR docs in AO 
 FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30
+RETURN docs
+
+FOR docs in AO 
+FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "month", false) < 2
 RETURN docs
 ```
