@@ -131,10 +131,10 @@ If all goes as expected you should receive the following payload:
 
 After creating the cursor, to continue fetching documents from it you need to make a PUT request to "http://inventa.com/_db/omni/_api/cursor/{cursor_id}" with the same body from the previous request
 
-**__Note__** that even if hasMore returns true, the next call might
+**__Note that even if hasMore returns true, the next call might
 still return no documents. If, however, hasMore is false, then
 the cursor is exhausted. Once the hasMore attribute has a value of
-false, the client can stop.
+false, the client can stop.__**
 
 #AQL
 
