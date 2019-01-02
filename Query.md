@@ -16,3 +16,5 @@ _returns all docs as is (docs.Name will return a array of names. docs.Classes wi
 ```
 return docs
 ```
+
+### Filter by date
