@@ -124,6 +124,14 @@ If all goes as expected you should receive the following payload:
 }
 ```
 
+* **__id__**: the cursor-identifier
+* **__result__**: a list of documents for the current batch
+* **__hasMore__**: false if this was the last batch
+* **__count__**: if present the total number of elements
+Note that even if hasMore returns true, the next call might
+still return no documents. If, however, hasMore is false, then
+the cursor is exhausted. Once the hasMore attribute has a value of
+false, the client can stop.
 
 #AQL
 
