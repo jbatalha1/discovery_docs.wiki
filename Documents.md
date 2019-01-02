@@ -29,6 +29,7 @@ x-content-type-options: nosniff
 ## Get All documents from a collection
 
 There are several ways you can do this. The most performant way is to create a cursor.
+The cursor allows you to get the documents in batches.
 
 ### Create a cursor
 To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
