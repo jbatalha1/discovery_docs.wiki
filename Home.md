@@ -8,7 +8,7 @@ A personal access token will be provided to all clients, and should be included 
 
 The basic endpoint is as follows:
 
-> https://app.asana.com/api/1.0
+> https://vpn.inventa.com:10025/
 
 
 
