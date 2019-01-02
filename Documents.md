@@ -83,6 +83,48 @@ and thus make queries run longer. Note that the fullCount attribute may only
 be present in the result if the query has a top-level LIMIT clause and the LIMIT
 clause is actually used in the query.
 
+If all goes as expected you should receive the following payload:
+```json
+{ 
+  "result" : [ 
+    { 
+      "_key" : "104299", 
+      "_id" : "products/104299", 
+      "_rev" : "_X1nZXoW--B", 
+      "Name" : "Inventa International",
+      "JurisdictionIso": "AO",
+     ...
+    }, 
+    { 
+      "_key" : "104299", 
+      "_id" : "products/104299", 
+      "_rev" : "_X1nZXoW--B", 
+      "Name" : "Inventa International",
+      "JurisdictionIso": "AO",
+     ...
+    } 
+  ], 
+  "hasMore" : false, 
+  "count" : 2, 
+  "cached" : false, 
+  "extra" : { 
+    "stats" : { 
+      "writesExecuted" : 0, 
+      "writesIgnored" : 0, 
+      "scannedFull" : 2, 
+      "scannedIndex" : 0, 
+      "filtered" : 0, 
+      "httpRequests" : 0, 
+      "executionTime" : 0.00011396408081054688 
+    }, 
+    "warnings" : [ ] 
+  }, 
+  "error" : false, 
+  "code" : 201 
+}
+```
+
+
 #AQL
 
 The following query is written in AQL a SQL like language. This query will return all documents in a given collection
