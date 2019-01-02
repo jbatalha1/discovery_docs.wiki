@@ -31,6 +31,17 @@ x-content-type-options: nosniff
 There are several ways you can do this. The more performant way is to create a cursor.
 To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
 
+```json
+{ 
+  "query" : "FOR p IN AO RETURN p", 
+  "batchSize" : 10,
+  "count" : true, 
+  "options" : { 
+    "fullCount" : true 
+  } 
+}
+```
+
 A JSON object with these properties is required:
 
 * **count**: indicates whether the number of documents in the result set should be returned in
@@ -69,14 +80,3 @@ will disable a few LIMIT optimizations and may lead to more documents being proc
 and thus make queries run longer. Note that the fullCount attribute may only
 be present in the result if the query has a top-level LIMIT clause and the LIMIT
 clause is actually used in the query.
-
-```json
-{ 
-  "query" : "FOR p IN AO RETURN p", 
-  "batchSize" : 10,
-  "count" : true, 
-  "options" : { 
-    "fullCount" : true 
-  } 
-}
-```
