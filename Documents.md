@@ -104,7 +104,7 @@ If all goes as expected you should receive the following payload:
      ...
     } 
   ], 
-  "hasMore" : false, 
+  "hasMore" : true, 
   "count" : 2, 
   "cached" : false, 
   "extra" : { 
