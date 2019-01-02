@@ -31,9 +31,14 @@ x-content-type-options: nosniff
 There are several ways you can do this. The more performant way is to create a cursor.
 To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
 
+The following query is written in AQL a SQL like language. This query will return all documents in a given collection
+```
+"FOR p IN {collection_name} RETURN p" //replace {collection_name} with a valid name ex: PT/AO, etc.
+```
+
 ```json
 { 
-  "query" : "FOR p IN AO RETURN p", 
+  "query" : "FOR docs IN AO RETURN docs", // 
   "batchSize" : 10,
   "count" : true, 
   "options" : { 
@@ -41,6 +46,7 @@ To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cu
   } 
 }
 ```
+
 
 A JSON object with these properties is required:
 
