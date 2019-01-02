@@ -61,7 +61,7 @@ When filtering by date, you have 2 types of operation, "days" and "month".\
 **_days_**: gives the difference between two dates in days\
 **_month_**: gives the difference between two dates in months
 
-Compares the date the document was updated "docs.UpdateDate" and the current date "DATE_NOW()" and checks if the difference between then is bigger than 30 days
+Compares the date the document was updated "docs.UpdateDate" and the current date "DATE_NOW()" and checks if the difference between them is bigger than 30 days
 ```
 DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30
 ```
