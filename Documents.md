@@ -1,6 +1,6 @@
 All Trademarks are saved into documents that are grouped into collections (ex: the UK collection only contains UK documents/trademarks). A collection contains zero or more documents. If you are familiar with relational database management systems (RDBMS) then it is safe to compare collections to tables and documents to rows.
 
-### Get one document from a collection
+## Get one document from a collection
 
 To do so you need make a GET request with the collection name and document id:
 
@@ -26,9 +26,11 @@ x-content-type-options: nosniff
   ...
 }
 ```
-### Get All documents from a collection
+## Get All documents from a collection
 
-There are several ways you can do this. The more performant way is to create a cursor.
+There are several ways you can do this. The most performant way is to create a cursor.
+
+### Create a cursor
 To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
 
 ```json
@@ -128,6 +130,8 @@ If all goes as expected you should receive the following payload:
 * **__result__**: a list of documents for the current batch
 * **__hasMore__**: false if this was the last batch
 * **__count__**: if present the total number of elements
+
+### Continue getting data from cursor
 
 After creating the cursor, to continue fetching documents from it you need to make a PUT request to "http://inventa.com/_db/omni/_api/cursor/{cursor_id}" (the cursor_id can be found in the response body from the previous request as shown above).
 
