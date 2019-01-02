@@ -1,5 +1,3 @@
-## Documents
-
 Documents are grouped into collections. A collection contains zero or more documents. If you are familiar with relational database management systems (RDBMS) then it is safe to compare collections to tables and documents to rows.
 
 ### Get one document from a collection
