@@ -69,9 +69,13 @@ DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30
 ### Working examples
 
 ```
+//checks if the trademark was updated in the last 30 days
+
 FOR docs in AO 
 FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30
 RETURN docs
+
+//checks if the trademark was updated in the last 2 months
 
 FOR docs in AO 
 FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "month", false) < 2
