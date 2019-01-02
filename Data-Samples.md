@@ -1,6 +1,7 @@
 # Data Samples
 
 ## Angola
+```shell
 shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/AO/1221191585174",
 
 HTTP/1.1 OK
@@ -16,7 +17,7 @@ x-content-type-options: nosniff
   "JurisdictionIso": "AO"
   ...
 }
-
+```
 ## Mozambique
 
 ## Cape Verde
