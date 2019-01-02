@@ -81,3 +81,57 @@ FOR docs in AO
 FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "month", false) < 2
 RETURN docs
 ```
+
+### Using cursor
+
+```
+shell> curl -X POST --header 'accept: application/json' --data-binary @- --dump - http://localhost:8529/_api/cursor <<EOF
+{ 
+  "query" : "FOR docs IN AO FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30 RETURN p", 
+  "count" : true, 
+  "batchSize" : 50 
+}
+EOF
+
+HTTP/1.1 Created
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+
+{ 
+  "result" : [ 
+    { 
+      "_key" : "104299", 
+      "_id" : "products/104299", 
+      "_rev" : "_X1nZXoW--B", 
+      "Name" : "Inventa International",
+      "JurisdictionIso": "AO",
+     ...
+    }, 
+    { 
+      "_key" : "104299", 
+      "_id" : "products/104299", 
+      "_rev" : "_X1nZXoW--B", 
+      "Name" : "Inventa International",
+      "JurisdictionIso": "AO",
+     ...
+    } 
+  ], 
+  "hasMore" : true, 
+  "count" : 2, 
+  "cached" : false, 
+  "extra" : { 
+    "stats" : { 
+      "writesExecuted" : 0, 
+      "writesIgnored" : 0, 
+      "scannedFull" : 2, 
+      "scannedIndex" : 0, 
+      "filtered" : 0, 
+      "httpRequests" : 0, 
+      "executionTime" : 0.00011396408081054688 
+    }, 
+    "warnings" : [ ] 
+  }, 
+  "error" : false, 
+  "code" : 201 
+}
+```
