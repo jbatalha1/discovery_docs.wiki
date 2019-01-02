@@ -44,14 +44,14 @@ To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cu
 **__Note: replace {collection_name} with a valid name ex: PT or AO, etc.__**
 
 
-A JSON object with these properties is required:
+A JSON object with these properties is required as payload:
 
-* **count**: indicates whether the number of documents in the result set should be returned in
+* **count (required)**: indicates whether the number of documents in the result set should be returned in
 the “count” attribute of the result.
 Calculating the “count” attribute might have a performance impact for some queries
 in the future so this option is turned off by default, and “count”
 is only returned when requested.
-* **batchSize**: maximum number of result documents to be transferred from
+* **batchSize (required)**: maximum number of result documents to be transferred from
 the server to the client in one roundtrip. If this attribute is
 not set, a server-controlled default value will be used. A batchSize value of
 0 is disallowed.
@@ -63,7 +63,7 @@ for the query if the query cache mode is either on or demand.
 removed on the server automatically after the specified amount of time. This
 is useful to ensure garbage collection of cursors that are not fully fetched
 by clients. If not set, a server-defined value will be used.
-* **query**: contains the query string to be executed
+* **query (required)**: contains the query string to be executed
 * **bindVars** (object): key/value pairs representing the bind parameters.
 * **options**:
   * **failOnWarning**: When set to true, the query will throw an exception and abort instead of producing
@@ -128,7 +128,10 @@ If all goes as expected you should receive the following payload:
 * **__result__**: a list of documents for the current batch
 * **__hasMore__**: false if this was the last batch
 * **__count__**: if present the total number of elements
-Note that even if hasMore returns true, the next call might
+
+After creating the cursor, to continue fetching documents from it you need to make a PUT request to "http://inventa.com/_db/omni/_api/cursor/{cursor_id}" with the same body from the previous request
+
+**__Note__** that even if hasMore returns true, the next call might
 still return no documents. If, however, hasMore is false, then
 the cursor is exhausted. Once the hasMore attribute has a value of
 false, the client can stop.
