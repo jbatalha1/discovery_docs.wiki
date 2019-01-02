@@ -145,5 +145,5 @@ false, the client can stop.__**
 
 The following query is written in AQL a SQL like language. This query will return all documents in a given collection
 ```
-"FOR p IN {collection_name} RETURN p" //replace {collection_name} with a valid name ex: PT/AO, etc.
+"FOR p IN {collection_name} RETURN p" //replace {collection_name} with a valid name ex: PT or AO, etc.
 ```
