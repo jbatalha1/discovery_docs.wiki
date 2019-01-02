@@ -140,10 +140,3 @@ After creating the cursor, to continue fetching documents from it you need to ma
 still return no documents. If, however, hasMore is false, then
 the cursor is exhausted. Once the hasMore attribute has a value of
 false, the client can stop.__**
-
-#AQL
-
-The following query is written in AQL a SQL like language. This query will return all documents in a given collection
-```
-"FOR p IN {collection_name} RETURN p" //replace {collection_name} with a valid name ex: PT or AO, etc.
-```
