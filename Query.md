@@ -58,8 +58,8 @@ return docs
 
 ### Filter by date
 When filtering by date, you have 2 types of operation, "days" and "month".\
-**_days_**: gives you the difference between two dates in days\
-**_month_**: gives you the difference between two dates in months
+**_days_**: gives the difference between two dates in days\
+**_month_**: gives the difference between two dates in months
 
 ```
 DATE_DIFF(DATE_ISO8601(d.UpdateDate), DATE_NOW(), "days", false) <= 30
