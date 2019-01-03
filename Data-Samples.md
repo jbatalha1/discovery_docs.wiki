@@ -1,6 +1,6 @@
 # Data Samples
 
-_Trademark data is homogeneous across all collections, take a look:_
+_Trademark data is homogeneous across all collections:_
 
 ```json
 {
@@ -42,7 +42,7 @@ _Trademark data is homogeneous across all collections, take a look:_
 
 ## Angola
 ```shell
-shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/AO/1221191585174",
+shell> curl --header 'accept: application/json' --dump - https://vpn.inventa.com:10000/_db/discovery/_api/document/AO/1221191585174",
 
 HTTP/1.1 OK
 content-type: application/json; charset=utf-8
@@ -60,7 +60,7 @@ x-content-type-options: nosniff
 ```
 ## Mozambique
 ```shell
-shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/MZ/1221191585174",
+shell> curl --header 'accept: application/json' --dump - https://vpn.inventa.com:10000/_db/discovery/_api/document/MZ/1221191585174",
 
 HTTP/1.1 OK
 content-type: application/json; charset=utf-8
@@ -79,7 +79,7 @@ x-content-type-options: nosniff
 
 ## Cape Verde
 ```shell
-shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/CV/1221191585174",
+shell> curl --header 'accept: application/json' --dump - https://vpn.inventa.com:10000/_db/discovery/_api/document/CV/1221191585174",
 
 HTTP/1.1 OK
 content-type: application/json; charset=utf-8
@@ -98,7 +98,7 @@ x-content-type-options: nosniff
 
 ## São Tomé
 ```shell
-shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/ST/1221191585174",
+shell> curl --header 'accept: application/json' --dump - https://vpn.inventa.com:10000/_db/discovery/_api/document/ST/1221191585174",
 
 HTTP/1.1 OK
 content-type: application/json; charset=utf-8
@@ -116,7 +116,7 @@ x-content-type-options: nosniff
 ```
 ## Applicant
 ```shell
-shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/Applicant/1221191585174",
+shell> curl --header 'accept: application/json' --dump - https://vpn.inventa.com:10000/_db/discovery/_api/document/Applicant/1221191585174",
 
 HTTP/1.1 OK
 content-type: application/json; charset=utf-8
