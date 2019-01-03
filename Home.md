@@ -1,4 +1,4 @@
-#Index
+# Index
 
 1. [Authentication](https://github.com/jbatalha1/discovery_docs/wiki/Auhtentication)
 2. [Data Coverage](https://github.com/jbatalha1/discovery_docs/wiki/Data-Coverage)
