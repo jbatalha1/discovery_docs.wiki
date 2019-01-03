@@ -85,7 +85,7 @@ RETURN docs
 ### Using cursor
 
 ```
-shell> curl -X POST --header 'accept: application/json' --data-binary @- --dump - http://localhost:8529/_api/cursor <<EOF
+shell> curl -X POST --header 'accept: application/json' --data-binary @- --dump - https://vpn.inventa.com:10000/_api/cursor <<EOF
 { 
   "query" : "FOR docs IN AO FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30 RETURN p", 
   "count" : true, 
