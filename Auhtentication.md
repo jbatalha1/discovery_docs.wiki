@@ -2,7 +2,7 @@
 To authenticate via Token you must first obtain one. To do so send a POST request to "_open/auth"
 containing username and password JSON-encoded like so:
 ```json
-//endpoint example: https://vpn.inventa.com:10000/_open/auth
+//endpoint: https://vpn.inventa.com:10000/_open/auth
 {
   "username":"YOUR_USERNAME",
   "password":"YOUR_PASSWORD"
