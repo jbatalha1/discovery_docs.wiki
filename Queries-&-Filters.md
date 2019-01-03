@@ -57,8 +57,8 @@ return docs
 ```
 
 ### Filter by date
-When filtering by date, you have 2 types of operation, "days" and "month".\
-**_days_**: gives the difference between two dates in days\
+When filtering by date, you have 2 types of operation, "day" and "month".\
+**_day_**: gives the difference between two dates in days\
 **_month_**: gives the difference between two dates in months
 
 Compares the date the document was updated "docs.UpdateDate" and the current date "DATE_NOW()" and checks if the difference between them is bigger than 30 days
