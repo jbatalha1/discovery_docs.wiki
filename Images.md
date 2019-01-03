@@ -10,4 +10,11 @@ Length: 17028 (17K) [image/png]
 Saving to: ‘5,02a04169c2f0’
 ```
 
+*_If you want to get a scaled version of an image, you can add some params:_*
+```
+https://vpn.inventa.com:10001/3/01637037d6.jpg?height=200&width=200
+https://vpn.inventa.com:10001/3/01637037d6.jpg?height=200&width=200&mode=fit
+https://vpn.inventa.com:10001/3/01637037d6.jpg?height=200&width=200&mode=fill
+```
+
 That's it :thumbsup:
