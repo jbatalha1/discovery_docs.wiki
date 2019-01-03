@@ -1,0 +1,13 @@
+We store all our images in a distributed object storage. To get access, just do the following:
+
+* *_**__First__** get the image id from the Trademark document in the "ImageId" field, then with a simple GET request like so:_*
+
+```shell
+shell> curl --dump - http://inventa.com/5,027a3d0bcc02",
+
+HTTP request sent, awaiting response... 200 OK
+Length: 17028 (17K) [image/png]
+Saving to: ‘5,02a04169c2f0’
+```
+
+That's it :thumbsup:
