@@ -133,5 +133,3 @@ x-content-type-options: nosniff
   ...
 }
 ```
-
-## Fetching Images
