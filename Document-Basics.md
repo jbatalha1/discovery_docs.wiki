@@ -5,12 +5,12 @@ All Trademarks are saved into documents that are grouped into collections (ex: t
 To do so you need make a GET request with the collection name and document id:
 
 ```
-Endpoint: http://inventa.com/_db/discovery/_api/document/{collection_name}/{document_id}
+Endpoint: https://vpn.inventa.com:10000/_db/discovery/_api/document/{collection_name}/{document_id}
 ```
 
 
 ```shell
-shell> curl --header 'accept: application/json' --dump - http://inventa.com/_db/discovery/_api/document/AO/1221191585174",
+shell> curl --header 'accept: application/json' --dump - https://vpn.inventa.com:10000/_db/discovery/_api/document/AO/1221191585174",
 
 HTTP/1.1 OK
 content-type: application/json; charset=utf-8
@@ -32,7 +32,7 @@ There are several ways you can do this. The most performant way is to create a c
 The cursor allows you to get the documents in batches.
 
 ### Create a cursor
-To do so you need to make a POST request to "http://inventa.com/_db/omni/_api/cursor" with the following body:
+To do so you need to make a POST request to "https://vpn.inventa.com:10000/_db/omni/_api/cursor" with the following body:
 
 ```json
 { 
@@ -134,7 +134,7 @@ If all goes as expected you should receive the following payload:
 
 ### Continue getting data from cursor
 
-After creating the cursor, to continue fetching documents from it you need to make a PUT request to "http://inventa.com/_db/omni/_api/cursor/{cursor_id}" (the cursor_id can be found in the response body from the previous request as shown above).
+After creating the cursor, to continue fetching documents from it you need to make a PUT request to "https://vpn.inventa.com:10000/_db/omni/_api/cursor/{cursor_id}" (the cursor_id can be found in the response body from the previous request as shown above).
 
 **__Note that even if hasMore returns true, the next call might
 still return no documents. If, however, hasMore is false, then
