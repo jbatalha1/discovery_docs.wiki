@@ -45,7 +45,7 @@ The FILTER statement can be used to restrict the results to elements that match 
 
 _check all docs in the collection AO_
 ```
-FOR docs in AO //
+FOR docs in AO
 ```
 filters for trademarks with a "Name" different than "Inventa International"
 ```
@@ -87,7 +87,7 @@ RETURN docs
 ```
 shell> curl -X POST --header 'accept: application/json' --data-binary @- --dump - https://vpn.inventa.com:10000/_api/cursor <<EOF
 { 
-  "query" : "FOR docs IN AO FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30 RETURN p", 
+  "query" : "FOR docs IN AO FILTER DATE_DIFF(DATE_ISO8601(docs.UpdateDate), DATE_NOW(), "days", false) <= 30 RETURN docs", 
   "count" : true, 
   "batchSize" : 50 
 }
